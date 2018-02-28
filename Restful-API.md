@@ -55,7 +55,7 @@
 - 删除一个作者：`/rest/author/delete/:authorId`
 
 
-### 头像
+### 3.头像
 
 **POST /**
 - 生成某个作者的头像：`/rest/avatar/create/:authorId`
@@ -64,7 +64,7 @@
 
 - 更新某个作者的头像：`/rest/avatar/update/:authorId`
 
-### 3.归档
+### 4.归档
 
 **GET /**
 
@@ -85,7 +85,7 @@
 - 删除一个归档信息：`/rest/archive/delete/:archiveId`
 
 
-### 登录
+### 5.登录
 
 - 注册：`/rest/signup`
 
