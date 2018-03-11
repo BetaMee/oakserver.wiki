@@ -1,14 +1,26 @@
 # DynamoDB 创建命令
 
-## 1.显示所有表
+`--endpoint-url ` 是用于指定所操作的数据库地址，若去掉则直接操作线上数据，下面命令是面向本地数据库调试。
+
+## 安装
+
+详情见AWS文档：[设置 DynamoDB Local (可下载版本)](https://docs.aws.amazon.com/zh_cn/amazondynamodb/latest/developerguide/DynamoDBLocal.html)
+
+## 启动本地数据库进行调试
+
+在dynamoDB安装目录下，通过CMD输入`java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -sharedDb`，启动本地数据库。
+
+## 本项目用到的命令
+
+1. 显示所有表
 
 `aws dynamodb list-tables  --endpoint-url http://localhost:8000`
 
-## 2.删除表
+2. 删除表
 
 `aws dynamodb delete-table --table-name <value> --endpoint-url http://localhost:8000`
 
-## 3.创建Article表
+3. 创建Article表
 
 ```sh
 aws dynamodb create-table --table-name Article
@@ -18,7 +30,7 @@ aws dynamodb create-table --table-name Article
   --endpoint-url http://localhost:8000
 ```
 
-## 4.创建Author表
+4. 创建Author表
 
 ```sh
 aws dynamodb create-table --table-name Author
@@ -28,7 +40,7 @@ aws dynamodb create-table --table-name Author
   --endpoint-url http://localhost:8000
 ```
 
-## 5.创建Archive表
+5. 创建Archive表
 
 ```sh
 aws dynamodb create-table --table-name Archive
@@ -38,7 +50,7 @@ aws dynamodb create-table --table-name Archive
   --endpoint-url http://localhost:8000
 ```
 
-## 6.创建User表
+6. 创建User表
 
 ```sh
 aws dynamodb create-table --table-name User
