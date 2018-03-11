@@ -87,7 +87,7 @@
 
 ### 5.登录
 
-- 注册：`/rest/signup`
+- 注册：`/rest/register`
 
 - 登录：`/rest/signin`
 
