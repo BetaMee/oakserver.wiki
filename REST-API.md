@@ -89,6 +89,6 @@
 
 - 注册：`/rest/register`
 
-- 登录：`/rest/signin`
+- 登录：`/rest/login`
 
-- 登出：`/rest/signout`
+- 登出：`/rest/logout`
