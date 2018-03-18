@@ -1,4 +1,4 @@
-## Restful API
+## REST API
 
 ### 1.文章
 
@@ -14,9 +14,41 @@
 
 - 某归档类下某作者有多少文章：`/rest/article/archive/:archiveId/author/:authorId?limit={}&offset={}&sort={}`
 
-**POST /**
 
-- 生成一篇新文章：`/rest/article/create`
+- 生成一篇新文章 createArticle:
+
+`POST /rest/article/create`
+
+```js
+<!-- request -->
+{
+   title: String
+   content: String
+   author: String // authorId required
+   archive: String // archiveId required
+}
+```
+
+```js
+<!-- response -->
+{
+    "action": "CREATE",
+    "message": "article created successfully",
+    "code": "30041",
+    "success": true,
+    "item": {
+        "articleId": "e19c0375-61ad-4323-bae9-8273fa3b0f68",
+        "title": "Fuck Title",
+        "content": "Fuck world",
+        "author": "authorId",
+        "archive": "archiveId",
+        "isPublished": false,
+        "createdAt": "2018-3-18 12:16 星期日",
+        "updatedAt": "2018-3-18 12:16 星期日"
+    }
+}
+```
+
 
 **PUT /（提供完整资源）**
 
