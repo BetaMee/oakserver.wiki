@@ -1,12 +1,15 @@
 ## REST API
 
+***
 ### Article API
 
-获取所有文章：
+- 获取所有文章：
 
 `GET /rest/article?limit={}&offset={}&sort={}`
 
-通过文章ID获取：
+<br/>
+
+- 通过文章ID获取：
 
 > *fetchArticleById*
 
@@ -32,19 +35,28 @@
 }
 ```
 
-某归档类下有多少文章：
+<br/>
+
+- 某归档类下有多少文章：
 
 `GET /rest/article/archive/:archiveId?limit={}&offset={}&sort={}`
 
-某作者下有多少文章：
+<br/>
+
+- 某作者下有多少文章：
 
 `GET /rest/article/author/:authorId/?limit={}&offset={}&sort={}`
 
-某归档类下某作者有多少文章：
+<br/>
+
+- 某归档类下某作者有多少文章：
 
 `GET /rest/article/archive/:archiveId/author/:authorId?limit={}&offset={}&sort={}`
 
-生成一篇新文章：
+<br/>
+
+
+- 生成一篇新文章：
 
 > *createArticle*
 
@@ -79,8 +91,9 @@
     }
 }
 ```
+<br/>
 
-更新一篇文章（提供完整资源）：
+- 更新一篇文章（提供完整资源）：
 
 > *updateArticleById*
 
@@ -114,16 +127,21 @@
     }
 }
 ```
+<br/>
 
-发表一篇文章（提供部分资源）：
+- 发表一篇文章（提供部分资源）：
 
 `PATCH /rest/article/publish/:articleId`
 
-撤销一篇文章（提供部分资源）：
+<br/>
+
+- 撤销一篇文章（提供部分资源）：
 
 `PATCH /rest/article/unpublish/:articleId`
 
-删除一篇文章：
+<br/>
+
+- 删除一篇文章：
 
 > *deleteArticleById*
 
@@ -139,14 +157,17 @@
 }
 ```
 
+***
 
 ### Author API
 
-获取所有作者：
+- 获取所有作者：
 
 `GET /rest/author`
 
-获取某一个作者: 
+<br/>
+
+- 获取某一个作者: 
 
 > *fetchAuthorById*
 
@@ -171,8 +192,9 @@
     }
 }
 ```
+<br/>
 
-添加一个作者：
+- 添加一个作者：
 
 > *createAuthor*
 
@@ -208,8 +230,9 @@
     }
 }
 ```
+<br/>
 
-更新一个作者：
+- 更新一个作者：
 
 > *updateAuthorById*
 
@@ -245,8 +268,9 @@
     }
 }
 ```
+<br/>
 
-删除一个作者：
+- 删除一个作者：
 
 > *deleteAuthorById*
 
@@ -264,21 +288,28 @@
 
 ### Avatar API (TODO)
 
-生成某个作者的头像：
+- 生成某个作者的头像：
 
 `POST /rest/avatar/create/:authorId`
 
-更新某个作者的头像：
+<br/>
+
+- 更新某个作者的头像：
 
 `PUT /rest/avatar/update/:authorId`
 
+<br/>
+
+***
 ### Archive API
 
-获取所有归档类：
+- 获取所有归档类：
 
 `GET /rest/archive`
 
-获取某一个归档：
+<br/>
+
+- 获取某一个归档：
 
 > *fetchArchiveById*
 
@@ -299,7 +330,9 @@
 }
 ```
 
-创建一个归档信息：
+<br/>
+
+- 创建一个归档信息：
 
 > *createArchive*
 
@@ -327,8 +360,9 @@
     }
 }
 ```
+<br/>
 
-更新一个归档信息：
+- 更新一个归档信息：
 
 > *updateArchiveById*
 
@@ -354,8 +388,9 @@
     }
 }
 ```
+<br/>
 
-删除一个归档信息：
+- 删除一个归档信息：
 
 > *deleteArchiveById*
 
@@ -371,10 +406,11 @@
 }
 ```
 
+***
 
 ### User API
 
-注册：
+- 注册：
 
 > *UserRegister*
 
@@ -402,8 +438,9 @@
     "code": "10031"
 }
 ```
+<br/>
 
-登录：
+- 登录：
 
 > *UserLogin*
 
@@ -428,8 +465,9 @@
     "profileId": "77fbee39-d3ee-4580-9ba4-fd96de2571db"
 }
 ```
+<br/>
 
-登出：
+- 登出：
 
 > *UserLogout*
 
@@ -451,3 +489,4 @@
     "code": "10021"
 }
 ```
+<br/>
