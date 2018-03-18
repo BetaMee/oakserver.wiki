@@ -1,6 +1,5 @@
 ## REST API
 
-***
 ### Article API
 
 - 获取所有文章：
