@@ -1,21 +1,29 @@
 ## REST API
 
-### 1.文章
+### 1.Article API
 
-**GET /**
+获取所有文章：
 
-- 获取所有文章：`/rest/article?limit={}&offset={}&sort={}`
+`GET /rest/article?limit={}&offset={}&sort={}`
 
-- 通过文章ID获取：`/rest/article/:articleId`
+通过文章ID获取：
 
-- 某归档类下有多少文章：`/rest/article/archive/:archiveId?limit={}&offset={}&sort={}`
+`GET /rest/article/:articleId`
 
-- 某作者下有多少文章：`/rest/article/author/:authorId/?limit={}&offset={}&sort={}`
+某归档类下有多少文章：
 
-- 某归档类下某作者有多少文章：`/rest/article/archive/:archiveId/author/:authorId?limit={}&offset={}&sort={}`
+`GET /rest/article/archive/:archiveId?limit={}&offset={}&sort={}`
+
+某作者下有多少文章：
+
+`GET /rest/article/author/:authorId/?limit={}&offset={}&sort={}`
 
 
-- 生成一篇新文章 createArticle:
+某归档类下某作者有多少文章：
+
+`GET /rest/article/archive/:archiveId/author/:authorId?limit={}&offset={}&sort={}`
+
+生成一篇新文章 createArticle:
 
 `POST /rest/article/create`
 
