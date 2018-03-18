@@ -280,31 +280,174 @@
 
 获取某一个归档：
 
+**fetchArchiveById**
+
 `GET /rest/archive/:archiveId`
+
+```js
+// response
+{
+    "action": "GET",
+    "message": "get archive successfully",
+    "code": "20011",
+    "success": true,
+    "item": {
+        "name": "Life Logs",
+        "archiveId": "9e72abbd-68a4-4537-a794-4eed776c0e",
+        "updatedAt": "2018-3-1 23:39 星期四"
+    }
+}
+```
 
 创建一个归档信息：
 
+**createArchive**
+
 `POST /rest/archive/create`
+
+```js
+// request
+{
+ name: "Lifelogs"
+}
+```
+
+```js
+// response
+{
+    "action": "CREATE",
+    "message": "archive create successfully",
+    "code": "20021",
+    "success": true,
+    "item": {
+        "archiveId": "992345e0-6453-4beb-982c-776dfa9e9dbc",
+        "name": "Lifelogs",
+        "createdAt": "2018-3-19 0:4 星期一",
+        "updatedAt": "2018-3-19 0:4 星期一"
+    }
+}
+```
 
 更新一个归档信息：
 
+**updateArchiveById**
+
 `PUT /rest/archive/update/:archiveId`
+
+```js
+// request
+{
+    name: "JS Logs"
+}
+```
+
+```js
+{
+    "action": "UPDATE",
+    "message": "archive updated successfully",
+    "code": "20031",
+    "success": true,
+    "item": {
+        "name": "JS Logs",
+        "archiveId": "9e72abbd-68a4-4537-a794-4eed776c0e",
+        "updatedAt": "2018-3-19 0:5 星期一"
+    }
+}
+```
 
 删除一个归档信息：
 
+**deleteArchiveById**
+
 `DELETE /rest/archive/delete/:archiveId`
 
+```js
+// response
+{
+    "action": "DELETE",
+    "message": "archive deleted successfully",
+    "code": "20041",
+    "success": true
+}
+```
 
-### User
+
+### User API
 
 注册：
 
+**UserRegister**
+
 `POST /rest/user/register`
+
+```js
+// request
+{
+    username: "Vikie"
+    password: "123456"
+}
+```
+
+```js
+// response
+{
+    "message": "user registered successfuly",
+    "userInfo": {
+        "userId": "b2a07d19-7b63-40c5-bfda-38bd96f6fd74",
+        "username": "Vikie",
+        "profileId": "b029c16e-8d09-47eb-9c51-1a8ad3169920" // authorId
+    },
+    "token": "",
+    "success": true,
+    "code": "10031"
+}
+```
 
 登录：
 
+**UserLogin**
+
 `POST /rest/user/login`
+
+```js
+// request
+{
+    username: "Vikie"
+    password: "123456"
+}
+```
+
+```js
+// response
+{
+    "message": "user login successfully",
+    "success": true,
+    "code": "10011",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmM3ZjVjMS04MDVmLTRkZmYtOTRjMy1lYjZiOGE4OWIzNmYiLCJ1c2VybmFtZSI6InZpa2llbiIsImlhdCI6MTUyMTM4OTM0NywiZXhwIjoxNTIxNDc1NzQ3fQ.0mLy-1wZJKRNhVqs8YqFM-ogwJS3I41iWIp-sc3BKCE",
+    "userId": "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f",
+    "profileId": "77fbee39-d3ee-4580-9ba4-fd96de2571db"
+}
+```
 
 登出：
 
+**UserLogout**
+
 `POST /rest/user/logout`
+
+```js
+// request
+{
+    userId: "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f"
+    username: "vikie"
+}
+```
+
+```js
+// response
+{
+    "message": "user logout successfully",
+    "success": true,
+    "code": "10021"
+}
+```
