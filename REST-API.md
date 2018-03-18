@@ -8,7 +8,7 @@
 
 通过文章ID获取：
 
-**fetchArticleById**
+> *fetchArticleById*
 
 `GET /rest/article/:articleId`
 
@@ -46,7 +46,7 @@
 
 生成一篇新文章：
 
-**createArticle**
+> *createArticle*
 
 `POST /rest/article/create`
 
@@ -82,7 +82,7 @@
 
 更新一篇文章（提供完整资源）：
 
-**updateArticleById**
+> *updateArticleById*
 
 `PUT /rest/article/update/:articleId`
 
@@ -125,7 +125,7 @@
 
 删除一篇文章：
 
-**deleteArticleById**
+> *deleteArticleById*
 
 `DELETE /rest/article/delete/:articleId`
 
@@ -148,7 +148,7 @@
 
 获取某一个作者: 
 
-**fetchAuthorById**
+> *fetchAuthorById*
 
 `GET /rest/author/:authorId`
 
@@ -174,7 +174,7 @@
 
 添加一个作者：
 
-**createAuthor**
+> *createAuthor*
 
 `POST /rest/author/create`
 
@@ -211,7 +211,7 @@
 
 更新一个作者：
 
-**updateAuthorById**
+> *updateAuthorById*
 
 `PUT /rest/author/update/:authorId`
 
@@ -248,7 +248,7 @@
 
 删除一个作者：
 
-**deleteAuthorById**
+> *deleteAuthorById*
 
 `DELETE /rest/author/delete/:authorId`
 
@@ -280,7 +280,7 @@
 
 获取某一个归档：
 
-**fetchArchiveById**
+> *fetchArchiveById*
 
 `GET /rest/archive/:archiveId`
 
@@ -301,7 +301,7 @@
 
 创建一个归档信息：
 
-**createArchive**
+> *createArchive*
 
 `POST /rest/archive/create`
 
@@ -330,7 +330,7 @@
 
 更新一个归档信息：
 
-**updateArchiveById**
+> *updateArchiveById*
 
 `PUT /rest/archive/update/:archiveId`
 
@@ -357,7 +357,7 @@
 
 删除一个归档信息：
 
-**deleteArchiveById**
+> *deleteArchiveById*
 
 `DELETE /rest/archive/delete/:archiveId`
 
@@ -376,7 +376,7 @@
 
 注册：
 
-**UserRegister**
+> *UserRegister*
 
 `POST /rest/user/register`
 
@@ -405,7 +405,7 @@
 
 登录：
 
-**UserLogin**
+> *UserLogin*
 
 `POST /rest/user/login`
 
@@ -431,7 +431,7 @@
 
 登出：
 
-**UserLogout**
+> *UserLogout*
 
 `POST /rest/user/logout`
 
@@ -439,7 +439,7 @@
 // request
 {
     userId: "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f"
-    username: "vikie"
+    username: "Vikie"
 }
 ```
 
