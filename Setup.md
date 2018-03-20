@@ -24,8 +24,10 @@
 
 ```sh
 aws dynamodb create-table --table-name Article
-  --attribute-definitions AttributeName=articleId,AttributeType=S
+  --attribute-definitions AttributeName=articleId,AttributeType=S AttributeName=author,AttributeType=S AttributeName=archive,AttributeType=S
   --key-schema AttributeName=articleId,KeyType=HASH
+  --global-secondary-indexes IndexName=authorIndex,KeySchema=[{AttributeName=author,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5}
+  IndexName=archiveIndex,KeySchema=[{AttributeName=archive,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5}
   --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5
   --endpoint-url http://localhost:8000
 ```
