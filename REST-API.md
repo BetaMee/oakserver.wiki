@@ -23,10 +23,10 @@
     "success": true,
     "item": {
         "createdAt": "2018-2-18 15:43 星期日",
-        "author": "someid",
+        "author": "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f",
         "isPublished": false,
         "articleId": "9876fc80-a189-45b8-b08a-7e34c0e36897",
-        "archive": "someid127",
+        "archive": "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f",
         "title": "Hello B",
         "content": "Hello world",
         "updatedAt": "2018-2-18 15:53 星期日"
@@ -66,8 +66,8 @@
 {
    title:"Hello Title"
    content: "Hello world，new Content"
-   author: "someid" // authorId required
-   archive: "someid" // archiveId required
+   author: "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f" // authorId required
+   archive: "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f" // archiveId required
 }
 ```
 
@@ -103,7 +103,7 @@
 {
     title:"Hello Title"
     content: "Hello world，new Content"
-    archive: "someid"  // archiveId required
+    archive: "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f"  // archiveId required
 }
 ```
 
@@ -116,10 +116,10 @@
     "success": true,
     "item": {
         "createdAt": "2018-2-18 15:43 星期日",
-        "author": "someid1111",
+        "author": "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f",
         "isPublished": false,
         "articleId": "9876fc80-a189-45b8-b08a-7e34c0e36897",
-        "archive": "someid127",
+        "archive": "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f",
         "title": "Hello B",
         "content": "Hello world，哈哈fsdhkfjdskf",
         "updatedAt": "2018-3-18 18:53 星期日"
