@@ -58,7 +58,7 @@ aws dynamodb create-table --table-name Archive
 aws dynamodb create-table --table-name User
   --attribute-definitions AttributeName=userId,AttributeType=S AttributeName=username,AttributeType=S
   --key-schema AttributeName=userId,KeyType=HASH AttributeName=username,KeyType=RANGE 
-  --global-secondary-indexes IndexName=username,KeySchema=[{AttributeName=username,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5}
+  --global-secondary-indexes IndexName=usernameIndex,KeySchema=[{AttributeName=username,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5}
   --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5
   --endpoint-url http://localhost:8000
 ```
