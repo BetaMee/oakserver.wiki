@@ -183,7 +183,7 @@
         "createdAt": "2018-3-10 16:37 星期六",
         "gender": "F",
         "social": null,
-        "name": "vikien",
+        "name": "Vickie",
         "avatar": null,
         "authorId": "77fbee39-d3ee-4580-9ba4-fd96de2571db",
         "email": null,
@@ -202,7 +202,7 @@
 ```js
 // request
 {
-    name: "vikie"
+    name: "Vickie"
     gender: "F"
     email: "example@gmail.com"
     social: "somesocialurlarray" // not defined
@@ -219,9 +219,9 @@
     "success": true,
     "item": {
         "authorId": "ac79c3ad-91b3-4b01-88b0-978863392f3f",
-        "name": "vikie",
+        "name": "Vickie",
         "gender": "F",
-        "email": "gongxq95@gmail.com",
+        "email": "example@gmail.com",
         "social": "github",
         "avatar": "someimageurl",
         "createdAt": "2018-3-18 19:5 星期日",
@@ -418,7 +418,7 @@
 ```js
 // request
 {
-    username: "Vikie"
+    username: "Vickie"
     password: "123456"
 }
 ```
@@ -429,7 +429,7 @@
     "message": "user registered successfuly",
     "userInfo": {
         "userId": "b2a07d19-7b63-40c5-bfda-38bd96f6fd74",
-        "username": "Vikie",
+        "username": "Vickie",
         "profileId": "b029c16e-8d09-47eb-9c51-1a8ad3169920" // authorId
     },
     "token": "",
@@ -448,7 +448,7 @@
 ```js
 // request
 {
-    username: "Vikie"
+    username: "Vickie"
     password: "123456"
 }
 ```
@@ -476,7 +476,7 @@
 // request
 {
     userId: "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f"
-    username: "Vikie"
+    username: "Vickie"
 }
 ```
 
