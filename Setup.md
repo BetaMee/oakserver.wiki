@@ -66,8 +66,8 @@ aws dynamodb create-table --table-name User
 7. 创建Assets表
 ```sh
 aws dynamodb create-table --table-name Assets
-  --attribute-definitions AttributeName=fileKey,AttributeType=S AttributeName=attachKey,AttributeType=S
-  --key-schema AttributeName=fileKey,KeyType=HASH
+  --attribute-definitions AttributeName=assetKey,AttributeType=S AttributeName=attachKey,AttributeType=S
+  --key-schema AttributeName=assetKey,KeyType=HASH
   --global-secondary-indexes IndexName=attachIndex,KeySchema=[{AttributeName=attachKey,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5}
   --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5
   --endpoint-url http://localhost:8000
