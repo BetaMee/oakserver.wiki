@@ -1,18 +1,14 @@
 ## REST API
 
-### Article API
+### Article API 文章接口
 
 - 获取所有文章：
 
-`GET /rest/article?limit={}&offset={}&sort={}`
-
-<br/>
+ `.get('/article', fetchArticles)`
 
 - 通过文章ID获取：
 
-> *fetchArticleById*
-
-`GET /rest/article/:articleId`
+`.get('/article/:articleId', fetchArticleById)`
 
 ```js
 // response
@@ -38,28 +34,15 @@
 
 - 某归档类下有多少文章：
 
-`GET /rest/article/archive/:archiveId?limit={}&offset={}&sort={}`
-
-<br/>
+`.get('/article/archive/:archiveId', fetchArticlesByArchiveId)`
 
 - 某作者下有多少文章：
 
-`GET /rest/article/author/:authorId/?limit={}&offset={}&sort={}`
-
-<br/>
-
-- 某归档类下某作者有多少文章：
-
-`GET /rest/article/archive/:archiveId/author/:authorId?limit={}&offset={}&sort={}`
-
-<br/>
-
+`.get('/article/author/:authorId', fetchArticlesByAuthorId)`
 
 - 生成一篇新文章：
 
-> *createArticle*
-
-`POST /rest/article/create`
+`.post('/article/create', createArticle)`
 
 ```js
 // request
@@ -90,13 +73,10 @@
     }
 }
 ```
-<br/>
 
 - 更新一篇文章（提供完整资源）：
 
-> *updateArticleById*
-
-`PUT /rest/article/update/:articleId`
+`.put('/article/update/:articleId', updateArticleById)`
 
 ```js
 // request
@@ -126,7 +106,20 @@
     }
 }
 ```
-<br/>
+
+- 删除一篇文章：
+
+`.del('/article/delete/:articleId', deleteArticleById)`
+
+```js
+// response
+{
+    "action": "DELETE",
+    "message": "article deleted successfully",
+    "code": "30061",
+    "success": true
+}
+```
 
 - 发表一篇文章（提供部分资源）：
 
@@ -140,37 +133,17 @@
 
 <br/>
 
-- 删除一篇文章：
-
-> *deleteArticleById*
-
-`DELETE /rest/article/delete/:articleId`
-
-```js
-// response
-{
-    "action": "DELETE",
-    "message": "article deleted successfully",
-    "code": "30061",
-    "success": true
-}
-```
-
 ***
 
-### Author API
+### Author API 作者接口
 
 - 获取所有作者：
 
-`GET /rest/author`
-
-<br/>
+`.get('/author', fetchAuthors)`
 
 - 获取某一个作者: 
 
-> *fetchAuthorById*
-
-`GET /rest/author/:authorId`
+`.get('/author/:authorId', fetchAuthorById)`
 
 ```js
 // response
@@ -191,51 +164,10 @@
     }
 }
 ```
-<br/>
-
-- 添加一个作者：
-
-> *createAuthor*
-
-`POST /rest/author/create`
-
-```js
-// request
-{
-    name: "Vickie"
-    gender: "F"
-    email: "example@gmail.com"
-    social: "somesocialurlarray" // not defined
-    avatar: "avatar_url"
-}
-```
-
-```js
-// response
-{
-    "action": "CREATE",
-    "message": "author create successfully",
-    "code": "40021",
-    "success": true,
-    "item": {
-        "authorId": "ac79c3ad-91b3-4b01-88b0-978863392f3f",
-        "name": "Vickie",
-        "gender": "F",
-        "email": "example@gmail.com",
-        "social": "github",
-        "avatar": "someimageurl",
-        "createdAt": "2018-3-18 19:5 星期日",
-        "updatedAt": "2018-3-18 19:5 星期日"
-    }
-}
-```
-<br/>
 
 - 更新一个作者：
 
-> *updateAuthorById*
-
-`PUT /rest/author/update/:authorId`
+`.put('/author/update/:authorId', updateAuthorById)`
 
 ```js
 // request
@@ -269,22 +201,6 @@
 ```
 <br/>
 
-- 删除一个作者：
-
-> *deleteAuthorById*
-
-`DELETE /rest/author/delete/:authorId`
-
-```js
-// response
-{
-    "action": "DELETE",
-    "message": "author deleted successfully",
-    "code": "40041",
-    "success": true
-}
-```
-
 ### Avatar API (TODO)
 
 - 生成某个作者的头像：
@@ -300,19 +216,15 @@
 <br/>
 
 ***
-### Archive API
+### Archive API 归档接口
 
 - 获取所有归档类：
 
-`GET /rest/archive`
-
-<br/>
+`.get('/archive', fetchArchives)`
 
 - 获取某一个归档：
 
-> *fetchArchiveById*
-
-`GET /rest/archive/:archiveId`
+`.get('/archive/:archiveId', fetchArchiveById)`
 
 ```js
 // response
@@ -329,13 +241,10 @@
 }
 ```
 
-<br/>
 
 - 创建一个归档信息：
 
-> *createArchive*
-
-`POST /rest/archive/create`
+`.post('/archive/create', createArchive)`
 
 ```js
 // request
@@ -359,13 +268,10 @@
     }
 }
 ```
-<br/>
 
 - 更新一个归档信息：
 
-> *updateArchiveById*
-
-`PUT /rest/archive/update/:archiveId`
+`.put('/archive/update/:archiveId', updateArchiveById)`
 
 ```js
 // request
@@ -391,9 +297,7 @@
 
 - 删除一个归档信息：
 
-> *deleteArchiveById*
-
-`DELETE /rest/archive/delete/:archiveId`
+`.del('/archive/delete/:archiveId', deleteArchiveById)`
 
 ```js
 // response
@@ -407,13 +311,11 @@
 
 ***
 
-### User API
+### User API 用户登录接口
 
 - 注册：
 
-> *UserRegister*
-
-`POST /rest/user/register`
+`.post('/register', userRegister)`
 
 ```js
 // request
@@ -428,22 +330,26 @@
 {
     "message": "user registered successfuly",
     "userInfo": {
-        "userId": "b2a07d19-7b63-40c5-bfda-38bd96f6fd74",
-        "username": "Vickie",
-        "profileId": "b029c16e-8d09-47eb-9c51-1a8ad3169920" // authorId
+        "userId": "3ca629ba-f9a1-4255-9948-3a7f345bcf53",
+        "username": "gongg",
+        "profile": {
+            "gender": "F",
+            "email": "",
+            "social": "",
+            "avatar": "",
+            "createdAt": "2018-4-22 12:49 星期日",
+            "updatedAt": "2018-4-22 12:49 星期日"
+        }
     },
-    "token": "",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzY2E2MjliYS1mOWExLTQyNTUtOTk0OC0zYTdmMzQ1YmNmNTMiLCJ1c2VybmFtZSI6ImdvbmdnIiwiaWF0IjoxNTI0MzcyNTgxLCJleHAiOjE1MjQ0NTg5ODF9.dD7w9uwvm5-5OXuRdYi37Grjrx60iQRI8cj0S0caE_4",
     "success": true,
     "code": "10031"
 }
 ```
-<br/>
 
 - 登录：
 
-> *UserLogin*
-
-`POST /rest/user/login`
+`.post('/login', userLogin)`
 
 ```js
 // request
@@ -459,18 +365,23 @@
     "message": "user login successfully",
     "success": true,
     "code": "10011",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmM3ZjVjMS04MDVmLTRkZmYtOTRjMy1lYjZiOGE4OWIzNmYiLCJ1c2VybmFtZSI6InZpa2llbiIsImlhdCI6MTUyMTM4OTM0NywiZXhwIjoxNTIxNDc1NzQ3fQ.0mLy-1wZJKRNhVqs8YqFM-ogwJS3I41iWIp-sc3BKCE",
-    "userId": "9fc7f5c1-805f-4dff-94c3-eb6b8a89b36f",
-    "profileId": "77fbee39-d3ee-4580-9ba4-fd96de2571db"
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJkNWRhNzA5Zi1kYzEyLTQxM2YtYTdkNi0wNzMzNTc3OTlmYjUiLCJpYXQiOjE1MjQzODAwNzksImV4cCI6MTUyNDQ2NjQ3OX0.gVPQTn_bMUw3xlKrv4uCvgKMICEkvOczmXaiJIsUlAo",
+    "userId": "d5da709f-dc12-413f-a7d6-073357799fb5",
+    "username": "vk",
+    "profile": {
+        "createdAt": "2018-4-22 14:54 星期日",
+        "avatar": null,
+        "gender": "F",
+        "social": null,
+        "email": null,
+        "updatedAt": "2018-4-22 14:54 星期日"
+    }
 }
 ```
-<br/>
 
 - 登出：
 
-> *UserLogout*
-
-`POST /rest/user/logout`
+`.post('/logout', userLogout)`
 
 ```js
 // request
@@ -489,3 +400,133 @@
 }
 ```
 <br/>
+
+
+### Assets API 资源接口
+
+- 获取所属资源
+
+`.get('/:archiveType/:userId', fetchAssets)`
+
+```js
+// response
+{
+    "action": "GET",
+    "message": "资源获取成功",
+    "code": "50041",
+    "success": true,
+    "item": [
+        {
+            "attachKey": "d5da709f-dc12-413f-a7d6-073357799fb5",
+            "assetKey": "images%2Ffilmtocat.png",
+            "assetName": "filmtocat.png",
+            "assetType": "image/png",
+            "ETag": "\"fdb63695d865608aca0664fe9bc86482\"",
+            "archiveType": "images",
+            "url": "https://oakserver.s3.ap-northeast-1.amazonaws.com/images/filmtocat.png",
+            "assetSize": 98907
+        },
+    ]
+}
+```
+
+- 更新资源
+
+`.put('/update/:assetkey', updateAssetsByKey)`
+
+```js
+// request
+{
+    'assetName': 'hhhhhh.png'
+    'description': '描述'
+}
+```
+
+```js
+// reponse
+{
+    "action": "UPDATE",
+    "message": "资源更新成功",
+    "code": "50031",
+    "success": true,
+    "item": {
+        "assetKey": "images%2F42fbfde9-18ca-4d09-a52d-94bcd678465d.png",
+        "attachKey": "d5da709f-dc12-413f-a7d6-073357799fb5",
+        "assetName": "hhhhhh.png",
+        "assetType": "image/png",
+        "ETag": "\"41b613d52bb109fff52ddb01fb4ee716\"",
+        "archiveType": "images",
+        "description": "描述",
+        "url": "https://oakserver.s3.ap-northeast-1.amazonaws.com/images/42fbfde9-18ca-4d09-a52d-94bcd678465d.png",
+        "assetSize": 15263
+    }
+}
+```
+
+- 删除文件
+
+`.del('/delete/:assetkey', deleteAssetsByKey)`
+
+```js
+// reponse
+{
+    "action": "DELETE",
+    "message": "资源删除成功",
+    "code": "50021",
+    "success": true
+}
+```
+
+- 上传图片
+
+`.post('/upload/image', upload.single('image'), uploadImageAssets)`
+
+- 上传文件
+
+`.post('/upload/file', upload.single('file'), uploadFileAssets)`
+
+- 上传视频文件
+
+`.post('/upload/video', upload.single('video'), uploadVdieoAssets)`
+
+- 上传音频
+  
+`.post('/upload/audio', upload.single('audio'), uploadAudioAssets)`
+
+- 上传头像
+
+`.post('/upload/avatar', upload.single('avatar'), uploadAvatarAssets)`
+
+```js
+// request
+{
+    "Content-Type": "multipart/form-data"
+}
+
+{
+    "userId": "d5da709f-dc12-413f-a7d6-073357799fb5"
+    "image": "文件资源" // image、file、audio、video、avatar
+}
+
+```
+
+```js
+// reponse
+{
+    "action": "UPLOAD",
+    "message": "资源上传成功",
+    "code": "50011",
+    "success": true,
+    "item": {
+        "attachKey": "d5da709f-dc12-413f-a7d6-073357799fb5",
+        "url": "https://oakserver.s3.ap-northeast-1.amazonaws.com/images/42fbfde9-18ca-4d09-a52d-94bcd678465d.png",
+        "assetKey": "images%2F42fbfde9-18ca-4d09-a52d-94bcd678465d.png",
+        "assetName": "fall.png",
+        "assetType": "image/png",
+        "assetSize": 15263,
+        "archiveType": "images",
+        "ETag": "\"41b613d52bb109fff52ddb01fb4ee716\"",
+        "description": "This is a image"
+    }
+}
+```
