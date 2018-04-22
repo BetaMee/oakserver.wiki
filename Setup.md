@@ -32,7 +32,7 @@ aws dynamodb create-table --table-name Article
   --endpoint-url http://localhost:8000
 ```
 
-4. 创建Author表
+4. ~~创建Author表（信息合并到User表中）~~
 
 ```sh
 aws dynamodb create-table --table-name Author
