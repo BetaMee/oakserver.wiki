@@ -220,7 +220,18 @@
 
 - 获取所有归档类：
 
-`.get('/archive', fetchArchives)`
+`.get('/archive/attach/:attachId', fetchArchivesByAttachId)`
+
+```js
+// response
+{
+    "action": "QUERY",
+    "message": "get archive by attachId successfully",
+    "code": "20021",
+    "success": true,
+    "items": []
+}
+```
 
 - 获取某一个归档：
 
@@ -249,7 +260,8 @@
 ```js
 // request
 {
- name: "Lifelogs"
+ name: "Lifelogs",
+ attachId: "d5da709f-dc12-413f-a7d6-073357799fb5"
 }
 ```
 
