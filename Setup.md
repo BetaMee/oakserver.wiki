@@ -46,9 +46,9 @@ aws dynamodb create-table --table-name Author
 
 ```sh
 aws dynamodb create-table --table-name Archive
-  --attribute-definitions AttributeName=archiveId,AttributeType=S AttributeName=attachId,AttributeType=S
+  --attribute-definitions AttributeName=archiveId,AttributeType=S AttributeName=attachId,AttributeType=S AttributeName=name,AttributeType=S
   --key-schema AttributeName=archiveId,KeyType=HASH
-  --global-secondary-indexes IndexName=attachIndex,KeySchema=[{AttributeName=attachId,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5}
+  --global-secondary-indexes IndexName=attachIndex,KeySchema=[{AttributeName=attachId,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5} IndexName=nameIndex,KeySchema=[{AttributeName=name,KeyType=HASH}],Projection={ProjectionType=ALL},ProvisionedThroughput={ReadCapacityUnits=5,WriteCapacityUnits=5}
   --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5
   --endpoint-url http://localhost:8000
 ```
